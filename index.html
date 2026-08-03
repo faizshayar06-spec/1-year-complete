@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>1 Year Anniversary | Our Love Story</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
     <style>
         body {
@@ -71,14 +74,17 @@
 </head>
 <body class="flex items-center justify-center p-4 relative">
 
+    <!-- Flower Curtain Transition Overlay -->
     <div id="flower-curtain">
         <div class="text-6xl animate-bounce mb-3">🌸🌺🌸</div>
         <h2 class="text-2xl font-bold tracking-wider text-white">Opening Magic... ✨</h2>
         <p class="text-xs text-pink-200 mt-1">Our Special Anniversary World</p>
     </div>
 
+    <!-- Main Container -->
     <div class="relative z-10 w-full max-w-md mx-auto">
 
+        <!-- STEP 1: Stunning Welcome Intro -->
         <div id="step-1" class="glass-card rounded-3xl p-6 text-center step-active animate-box-glow">
             <div class="romantic-font text-6xl text-pink-400 mb-1 neon-glow">Our Love Story</div>
             <p class="text-[11px] uppercase tracking-widest text-pink-300 font-semibold mb-6">✨ 1 Year Anniversary Experience ✨</p>
@@ -95,6 +101,7 @@
             </button>
         </div>
 
+        <!-- STEP 2: Scratch Card Secret Message -->
         <div id="step-2" class="glass-card rounded-3xl p-6 text-center step-hidden">
             <h2 class="text-lg font-bold text-pink-300 mb-1">🎟️ Scratch Card Secret</h2>
             <p class="text-xs text-gray-300 mb-4">Apni ungli ya mouse se niche scratch karke secret message dekho!</p>
@@ -113,6 +120,7 @@
             </button>
         </div>
 
+        <!-- STEP 3: Love Compatibility Meter -->
         <div id="step-3" class="glass-card rounded-3xl p-6 text-center step-hidden">
             <h2 class="text-lg font-bold text-pink-300 mb-2">⚡ Love Power Calculator</h2>
             <p class="text-xs text-gray-300 mb-4">Check how powerful our bond is!</p>
@@ -130,6 +138,7 @@
             </button>
         </div>
 
+        <!-- STEP 4: Virtual Love Notes Jar -->
         <div id="step-4" class="glass-card rounded-3xl p-6 text-center step-hidden">
             <h2 class="text-lg font-bold text-pink-300 mb-1">🫙 Virtual Love Notes Jar</h2>
             <p class="text-xs text-gray-300 mb-3">Tap below to pull out a cute random love note!</p>
@@ -146,6 +155,7 @@
             </button>
         </div>
 
+        <!-- STEP 5: Interactive Memory / Highlight Cards -->
         <div id="step-5" class="glass-card rounded-3xl p-6 text-center step-hidden">
             <h2 class="text-lg font-bold text-pink-300 mb-1">🌟 Special Highlights</h2>
             <p class="text-xs text-gray-300 mb-4">Tap each card to reveal secret memories!</p>
@@ -178,6 +188,7 @@
             </button>
         </div>
 
+        <!-- STEP 6: Secret Vault Unlock -->
         <div id="step-6" class="glass-card rounded-3xl p-6 text-center step-hidden">
             <h2 class="text-lg font-bold text-pink-300 mb-1">🔐 Secret Love Vault</h2>
             <p class="text-xs text-gray-300 mb-4">Tap unlock to see a special heartfelt message!</p>
@@ -195,6 +206,7 @@
             </button>
         </div>
 
+        <!-- STEP 7: Fun Proposal with Running "No" Button -->
         <div id="step-7" class="glass-card rounded-3xl p-6 text-center step-hidden">
             <div class="text-5xl mb-2 animate-bounce">💖</div>
             <h2 class="text-xl font-bold mb-2">Will you stay with me forever?</h2>
@@ -210,6 +222,7 @@
             </div>
         </div>
 
+        <!-- STEP 8: Grand Finale (365 Days Congratulations) -->
         <div id="step-8" class="glass-card rounded-3xl p-6 text-center step-hidden">
             <div class="text-5xl mb-2 animate-pulse">🎉✨</div>
             <h2 class="romantic-font text-5xl text-pink-400 mb-1 neon-glow">Congratulations!</h2>
@@ -231,6 +244,8 @@
     </div>
 
     <script>
+        let scratchInitialized = false;
+
         // Flower Curtain Step Change Effect
         function changeStep(stepNum) {
             const curtain = document.getElementById('flower-curtain');
@@ -250,6 +265,12 @@
                     target.classList.add('step-active');
                 }
 
+                // Initialize Scratch Card safely when Step 2 opens
+                if (stepNum === 2 && !scratchInitialized) {
+                    setTimeout(initScratchCard, 100);
+                    scratchInitialized = true;
+                }
+
                 if (stepNum === 8) {
                     triggerConfetti();
                 }
@@ -265,6 +286,7 @@
         const ctx = canvas.getContext('2d');
         
         function initScratchCard() {
+            if (!canvas) return;
             canvas.width = canvas.offsetWidth;
             canvas.height = canvas.offsetHeight;
             ctx.fillStyle = '#ec4899';
@@ -274,27 +296,31 @@
             ctx.textAlign = 'center';
             ctx.fillText('✨ Scratch Here ✨', canvas.width / 2, canvas.height / 2 + 5);
         }
-        window.onload = initScratchCard;
 
         let isDrawing = false;
         function scratch(e) {
-            if (!isDrawing) return;
+            if (!isDrawing || !canvas) return;
             const rect = canvas.getBoundingClientRect();
-            const x = (e.clientX || e.touches[0].clientX) - rect.left;
-            const y = (e.clientY || e.touches[0].clientY) - rect.top;
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            if (!clientX || !clientY) return;
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
             ctx.globalCompositeOperation = 'destination-out';
             ctx.beginPath();
             ctx.arc(x, y, 20, 0, Math.PI * 2);
             ctx.fill();
         }
 
-        canvas.addEventListener('mousedown', () => isDrawing = true);
-        canvas.addEventListener('mousemove', scratch);
-        window.addEventListener('mouseup', () => isDrawing = false);
+        if (canvas) {
+            canvas.addEventListener('mousedown', () => isDrawing = true);
+            canvas.addEventListener('mousemove', scratch);
+            window.addEventListener('mouseup', () => isDrawing = false);
 
-        canvas.addEventListener('touchstart', () => isDrawing = true);
-        canvas.addEventListener('touchmove', scratch);
-        window.addEventListener('touchend', () => isDrawing = false);
+            canvas.addEventListener('touchstart', () => isDrawing = true);
+            canvas.addEventListener('touchmove', scratch);
+            window.addEventListener('touchend', () => isDrawing = false);
+        }
 
         // Love Notes Jar Randomizer
         function pullLoveNote() {
@@ -334,5 +360,29 @@
         function unlockVault() {
             const vaultMsgs = [
                 "You are my favorite blessing! ❤️",
-                "My
-  
+                "My heart beats only for you! ✨",
+                "365 days of pure happiness with you! 💫"
+            ];
+            const m = vaultMsgs[Math.floor(Math.random() * vaultMsgs.length)];
+            document.getElementById('vault-text').innerText = `"${m}"`;
+        }
+
+        // Running No Button
+        function moveNoBtn() {
+            const btn = document.getElementById('no-btn');
+            const rx = (Math.random() - 0.5) * 150;
+            const ry = (Math.random() - 0.5) * 70;
+            btn.style.transform = `translate(${rx}px, ry * 0 + ${ry}px)`;
+        }
+
+        // Grand Confetti
+        function triggerConfetti() {
+            confetti({
+                particleCount: 150,
+                spread: 100,
+                origin: { y: 0.6 }
+            });
+        }
+    </script>
+</body>
+</html>
