@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 Year Anniversary | Our Love Story</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #1f0515 0%, #080106 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .romantic-font {
+            font-family: 'Sacramento', cursive;
+        }
+        /* Neon Lighting & Starry Glow */
+        .neon-glow {
+            filter: drop-shadow(0 0 15px rgba(236, 72, 153, 0.8));
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(236, 72, 153, 0.4); }
+            50% { transform: scale(1.03); box-shadow: 0 0 35px rgba(236, 72, 153, 0.8); }
+        }
+        .animate-box-glow {
+            animation: pulseGlow 2.5s infinite ease-in-out;
+        }
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+        /* Flower Curtain Overlay Effect */
+        #flower-curtain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff1493, #8b008b, #ff69b4);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+            transform: translateY(-100%);
+        }
+        #flower-curtain.active {
+            transform: translateY(0);
+        }
+        /* Scratch Card Canvas */
+        #scratch-canvas {
+            touch-action: none;
+            cursor: pointer;
+        }
+        /* Step Classes */
+        .step-hidden { display: none; }
+        .step-active { display: block; animation: fadeIn 0.7s ease-in-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.92) translateY(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 relative">
+
+    <div id="flower-curtain">
+        <div class="text-6xl animate-bounce mb-3">🌸🌺🌸</div>
+        <h2 class="text-2xl font-bold tracking-wider text-white">Opening Magic... ✨</h2>
+        <p class="text-xs text-pink-200 mt-1">Our Special Anniversary World</p>
+    </div>
+
+    <div class="relative z-10 w-full max-w-md mx-auto">
+
+        <div id="step-1" class="glass-card rounded-3xl p-6 text-center step-active animate-box-glow">
+            <div class="romantic-font text-6xl text-pink-400 mb-1 neon-glow">Our Love Story</div>
+            <p class="text-[11px] uppercase tracking-widest text-pink-300 font-semibold mb-6">✨ 1 Year Anniversary Experience ✨</p>
+            
+            <div class="my-6 p-5 bg-gradient-to-br from-pink-500/20 to-purple-500/20 rounded-2xl border border-pink-500/30">
+                <div class="text-xs text-gray-300 mb-1">Our Journey Together</div>
+                <div class="text-5xl font-extrabold text-pink-400 tracking-wider my-2">365 Days</div>
+                <div class="text-xs font-medium text-pink-200">Pure Love & Distance Magic 💫</div>
+            </div>
+
+            <p class="text-xs text-gray-300 mb-6 px-2">Ek aisi kahani jo door reh kar bhi sabse khas hai. Ready ho?</p>
+            <button onclick="changeStep(2)" class="w-full py-4 bg-gradient-to-r from-pink-500 to-purple-600 rounded-2xl font-bold text-white shadow-lg transition transform active:scale-95">
+                Start Magic Journey 🌸
+            </button>
+        </div>
+
+        <div id="step-2" class="glass-card rounded-3xl p-6 text-center step-hidden">
+            <h2 class="text-lg font-bold text-pink-300 mb-1">🎟️ Scratch Card Secret</h2>
+            <p class="text-xs text-gray-300 mb-4">Apni ungli ya mouse se niche scratch karke secret message dekho!</p>
+
+            <div class="relative w-full h-36 bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl overflow-hidden flex items-center justify-center shadow-inner border border-pink-400/40 my-4">
+                <div class="absolute text-center p-3">
+                    <div class="text-2xl mb-1">💖</div>
+                    <div class="text-sm font-bold text-white">"You are my greatest blessing of the last 365 days!"</div>
+                </div>
+                <canvas id="scratch-canvas" class="absolute top-0 left-0 w-full h-full rounded-2xl"></canvas>
+            </div>
+            <p class="text-[10px] text-pink-300 mb-5">Scratch fully to unlock next step!</p>
+
+            <button onclick="changeStep(3)" class="w-full py-3.5 bg-gradient-to-r from-pink-500 to-purple-600 rounded-2xl font-bold text-white shadow-md">
+                Next Step 🚀
+            </button>
+        </div>
+
+        <div id="step-3" class="glass-card rounded-3xl p-6 text-center step-hidden">
+            <h2 class="text-lg font-bold text-pink-300 mb-2">⚡ Love Power Calculator</h2>
+            <p class="text-xs text-gray-300 mb-4">Check how powerful our bond is!</p>
+
+            <div class="my-6 bg-white/5 p-6 rounded-2xl border border-white/10">
+                <div id="meter-val" class="text-4xl font-extrabold text-pink-400 mb-2">100% 🔥</div>
+                <div id="meter-txt" class="text-xs text-gray-300">"Unbreakable connection across the miles!"</div>
+            </div>
+
+            <button onclick="calcLove()" class="w-full mb-3 py-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl font-semibold text-xs transition">
+                🎲 Re-Calculate Power
+            </button>
+            <button onclick="changeStep(4)" class="w-full py-3.5 bg-gradient-to-r from-pink-500 to-purple-600 rounded-2xl font-bold text-white shadow-md">
+                Next: Love Notes Jar 🫙 →
+            </button>
+        </div>
+
+        <div id="step-4" class="glass-card rounded-3xl p-6 text-center step-hidden">
+            <h2 class="text-lg font-bold text-pink-300 mb-1">🫙 Virtual Love Notes Jar</h2>
+            <p class="text-xs text-gray-300 mb-3">Tap below to pull out a cute random love note!</p>
+
+            <div id="love-note-box" class="my-6 p-5 bg-white/5 rounded-2xl border border-white/10 text-xs text-pink-200 min-h-[90px] flex items-center justify-center font-medium shadow-inner">
+                "You are my favorite notification and my peace every single day. ❤️"
+            </div>
+
+            <button onclick="pullLoveNote()" class="w-full mb-3 py-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl font-semibold text-xs transition">
+                ✨ Pull Another Note
+            </button>
+            <button onclick="changeStep(5)" class="w-full py-3.5 bg-gradient-to-r from-pink-500 to-purple-600 rounded-2xl font-bold text-white shadow-md">
+                Next Highlights 🌟 →
+            </button>
+        </div>
+
+        <div id="step-5" class="glass-card rounded-3xl p-6 text-center step-hidden">
+            <h2 class="text-lg font-bold text-pink-300 mb-1">🌟 Special Highlights</h2>
+            <p class="text-xs text-gray-300 mb-4">Tap each card to reveal secret memories!</p>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <div onclick="showCardMsg(this, 'Late Night Talks 🌙', 'Ghanto baatein karna aur waqt ka pata na chalna.')" class="bg-white/10 p-3 rounded-2xl cursor-pointer hover:bg-white/20 transition border border-white/10 text-center">
+                    <div class="text-2xl mb-1">🌙</div>
+                    <div class="text-[11px] font-bold text-pink-200">Late Nights</div>
+                </div>
+                <div onclick="showCardMsg(this, 'Endless Smiles 😊', 'Tumhari ek hansi mere poore din ko best bana deti hai.')" class="bg-white/10 p-3 rounded-2xl cursor-pointer hover:bg-white/20 transition border border-white/10 text-center">
+                    <div class="text-2xl mb-1">🥰</div>
+                    <div class="text-[11px] font-bold text-pink-200">Your Smile</div>
+                </div>
+                <div onclick="showCardMsg(this, 'Stronger Bond ⚡', 'Har choti-moti ladai ke baad pyar aur gehra ho gaya.')" class="bg-white/10 p-3 rounded-2xl cursor-pointer hover:bg-white/20 transition border border-white/10 text-center">
+                    <div class="text-2xl mb-1">⚡</div>
+                    <div class="text-[11px] font-bold text-pink-200">Strong Bond</div>
+                </div>
+                <div onclick="showCardMsg(this, 'Forever Promise 💍', 'Sari zindagi sath rehne aur khush rakhne ka vada.')" class="bg-white/10 p-3 rounded-2xl cursor-pointer hover:bg-white/20 transition border border-white/10 text-center">
+                    <div class="text-2xl mb-1">💍</div>
+                    <div class="text-[11px] font-bold text-pink-200">Promise</div>
+                </div>
+            </div>
+
+            <div id="highlight-box" class="text-xs text-pink-300 bg-pink-500/10 p-3 rounded-xl border border-pink-500/20 mb-4 min-h-[40px] flex items-center justify-center">
+                👆 Tap any card above!
+            </div>
+
+            <button onclick="changeStep(6)" class="w-full py-3.5 bg-gradient-to-r from-pink-500 to-purple-600 rounded-2xl font-bold text-white shadow-md">
+                Next: Secret Vault 🔐 →
+            </button>
+        </div>
+
+        <div id="step-6" class="glass-card rounded-3xl p-6 text-center step-hidden">
+            <h2 class="text-lg font-bold text-pink-300 mb-1">🔐 Secret Love Vault</h2>
+            <p class="text-xs text-gray-300 mb-4">Tap unlock to see a special heartfelt message!</p>
+
+            <div class="my-6 p-6 bg-white/5 rounded-2xl border border-white/10 text-center">
+                <div class="text-4xl mb-2">🎁</div>
+                <p id="vault-text" class="text-xs text-pink-200 font-medium">"You are my favorite person and my happy place."</p>
+            </div>
+
+            <button onclick="unlockVault()" class="w-full mb-3 py-3 bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl font-semibold text-xs transition">
+                🔓 Tap to Open Vault Message
+            </button>
+            <button onclick="changeStep(7)" class="w-full py-3.5 bg-gradient-to-r from-pink-500 to-purple-600 rounded-2xl font-bold text-white shadow-md">
+                Next Step 💖 →
+            </button>
+        </div>
+
+        <div id="step-7" class="glass-card rounded-3xl p-6 text-center step-hidden">
+            <div class="text-5xl mb-2 animate-bounce">💖</div>
+            <h2 class="text-xl font-bold mb-2">Will you stay with me forever?</h2>
+            <p class="text-xs text-gray-300 mb-6">Chalo ab batao, aage bhi aise hi sath rahoge na?</p>
+
+            <div class="flex justify-center items-center gap-4 relative h-16 bg-white/5 rounded-2xl border border-white/10 p-2">
+                <button onclick="changeStep(8)" class="px-7 py-3 bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-xl font-bold text-xs shadow-lg hover:scale-105 transition">
+                    YES! 🥰✨
+                </button>
+                <button id="no-btn" onmouseover="moveNoBtn()" ontouchstart="moveNoBtn()" onclick="moveNoBtn()" class="px-5 py-3 bg-gray-700 text-gray-300 rounded-xl font-bold text-xs absolute right-4 transition-all duration-150">
+                    No 😜
+                </button>
+            </div>
+        </div>
+
+        <div id="step-8" class="glass-card rounded-3xl p-6 text-center step-hidden">
+            <div class="text-5xl mb-2 animate-pulse">🎉✨</div>
+            <h2 class="romantic-font text-5xl text-pink-400 mb-1 neon-glow">Congratulations!</h2>
+            <p class="text-xs uppercase tracking-widest text-pink-300 font-semibold mb-4">365 Days Completed 🏆</p>
+
+            <div class="my-4 p-5 bg-gradient-to-br from-pink-500/30 to-purple-500/30 rounded-2xl border-2 border-pink-400 shadow-xl">
+                <h3 class="text-lg font-extrabold text-white mb-1">FOREVER & ALWAYS</h3>
+                <p class="text-[11px] text-gray-200 leading-relaxed mb-3">
+                    "Happy 1 Year Anniversary! Distance ne chahe dooriyan badhayi hon, par hamare dilon ko aur paas la diya hai. Tum meri zindagi ka sabse khoobsurat hissa ho."
+                </p>
+                <div class="text-[10px] text-pink-300 font-bold uppercase tracking-widest">Locked For Eternity 🔒</div>
+            </div>
+
+            <button onclick="triggerConfetti()" class="w-full py-3.5 bg-gradient-to-r from-pink-500 to-purple-600 rounded-2xl font-bold text-white shadow-lg animate-box-glow">
+                Celebrate Again 🎉
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Flower Curtain Step Change Effect
+        function changeStep(stepNum) {
+            const curtain = document.getElementById('flower-curtain');
+            curtain.classList.add('active');
+
+            setTimeout(() => {
+                for (let i = 1; i <= 8; i++) {
+                    const el = document.getElementById('step-' + i);
+                    if (el) {
+                        el.classList.remove('step-active');
+                        el.classList.add('step-hidden');
+                    }
+                }
+                const target = document.getElementById('step-' + stepNum);
+                if (target) {
+                    target.classList.remove('step-hidden');
+                    target.classList.add('step-active');
+                }
+
+                if (stepNum === 8) {
+                    triggerConfetti();
+                }
+            }, 600);
+
+            setTimeout(() => {
+                curtain.classList.remove('active');
+            }, 1100);
+        }
+
+        // Scratch Card Logic
+        const canvas = document.getElementById('scratch-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        function initScratchCard() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            ctx.fillStyle = '#ec4899';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 14px Poppins';
+            ctx.textAlign = 'center';
+            ctx.fillText('✨ Scratch Here ✨', canvas.width / 2, canvas.height / 2 + 5);
+        }
+        window.onload = initScratchCard;
+
+        let isDrawing = false;
+        function scratch(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX || e.touches[0].clientX) - rect.left;
+            const y = (e.clientY || e.touches[0].clientY) - rect.top;
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 20, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        canvas.addEventListener('mousedown', () => isDrawing = true);
+        canvas.addEventListener('mousemove', scratch);
+        window.addEventListener('mouseup', () => isDrawing = false);
+
+        canvas.addEventListener('touchstart', () => isDrawing = true);
+        canvas.addEventListener('touchmove', scratch);
+        window.addEventListener('touchend', () => isDrawing = false);
+
+        // Love Notes Jar Randomizer
+        function pullLoveNote() {
+            const notes = [
+                "You are my favorite thought and my best notification every day. ❤️",
+                "Even across the miles, your love feels so close to my heart. ✨",
+                "Thank you for being the most amazing part of my life for 365 days! 💫",
+                "No matter how tough life gets, talking to you fixes everything. 🥰",
+                "You are my today and all of my tomorrows. 🌸"
+            ];
+            const randNote = notes[Math.floor(Math.random() * notes.length)];
+            document.getElementById('love-note-box').innerText = `"${randNote}"`;
+        }
+
+        // Love Meter Randomizer
+        function calcLove() {
+            const arr = ["999.9% 🔥", "Infinity ∞ ✨", "1000% 💖", "Unlimited 🚀"];
+            const texts = [
+                "Beyond measurable limits! Soulmates forever.",
+                "Pure magical connection!",
+                "Unstoppable and eternal love!",
+                "Matched in heaven, locked for eternity!"
+            ];
+            const idx = Math.floor(Math.random() * arr.length);
+            document.getElementById('meter-val').innerText = arr[idx];
+            document.getElementById('meter-txt').innerText = `"${texts[idx]}"`;
+        }
+
+        // Highlight Cards Message
+        function showCardMsg(el, title, desc) {
+            document.querySelectorAll('#step-5 .grid > div').forEach(d => d.classList.remove('border-pink-400', 'bg-pink-500/20'));
+            el.classList.add('border-pink-400', 'bg-pink-500/20');
+            document.getElementById('highlight-box').innerHTML = `<b>${title}:</b> ${desc}`;
+        }
+
+        // Vault Unlock
+        function unlockVault() {
+            const vaultMsgs = [
+                "You are my favorite blessing! ❤️",
+                "My
+  
